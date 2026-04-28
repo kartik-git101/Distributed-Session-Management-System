@@ -109,16 +109,6 @@ app.use(
   })
 );
 
-app.get("/health", (_req, res) => {
-  res.status(200).json({
-    status: "ok",
-    node: nodeName,
-    port,
-    redisConnected: redisClient.isReady,
-    timestamp: new Date().toISOString(),
-  });
-});
-
 app.get("/api/info", (_req, res) => {
   res.status(200).json({
     message: "Phase 2 Redis session node is running",
@@ -131,6 +121,17 @@ app.get("/api/info", (_req, res) => {
     port,
   });
 });
+
+app.get("/health", (_req, res) => {
+  res.status(200).json({
+    status: "ok",
+    node: nodeName,
+    port,
+    redisConnected: redisClient.isReady,
+    timestamp: new Date().toISOString(),
+  });
+});
+
 
 function handleLogin(req, res) {
   const username = typeof req.body?.username === "string" ? req.body.username.trim() : "";
