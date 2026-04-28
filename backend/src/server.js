@@ -109,6 +109,17 @@ app.use(
   })
 );
 
+
+app.get("/health", (_req, res) => {
+  res.status(200).json({
+    status: "ok",
+    node: nodeName,
+    port,
+    redisConnected: redisClient.isReady,
+    timestamp: new Date().toISOString(),
+  });
+});
+
 app.get("/api/info", (_req, res) => {
   res.status(200).json({
     message: "Phase 2 Redis session node is running",
@@ -119,16 +130,6 @@ app.get("/api/info", (_req, res) => {
     },
     node: nodeName,
     port,
-  });
-});
-
-app.get("/health", (_req, res) => {
-  res.status(200).json({
-    status: "ok",
-    node: nodeName,
-    port,
-    redisConnected: redisClient.isReady,
-    timestamp: new Date().toISOString(),
   });
 });
 
